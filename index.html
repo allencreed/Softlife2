@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoveSoftLife | Modern Watches, Eyewear & Accessories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:Inter,sans-serif;background:#fff;color:#000;-webkit-font-smoothing:antialiased}
+    a{text-decoration:none;color:inherit}img{max-width:100%;display:block}ul{list-style:none}
+    .container{max-width:1440px;margin:0 auto;padding:0 32px}
+
+    /* PROMO */
+    .promo-bar{background:#000;color:#fff;text-align:center;padding:10px 16px;font-size:12px;font-weight:500;letter-spacing:.5px;border-bottom:1px solid #222}
+    .promo-bar-2{background:#f5f5f5;color:#000;text-align:center;padding:8px 16px;font-size:11px;font-weight:500;letter-spacing:.3px}
+    .promo-bar-2 span{font-weight:700}
+
+    /* HEADER */
+    header{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid #eee}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 32px;max-width:1440px;margin:0 auto}
+    .h-left{display:flex;align-items:center;gap:32px}
+    .hamburger{display:flex;flex-direction:column;gap:5px;cursor:pointer}
+    .hamburger span{width:20px;height:2px;background:#000}
+    .h-nav{display:flex;gap:28px}
+    .h-nav a{font-size:11px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;transition:opacity .2s}
+    .h-nav a:hover{opacity:.5}
+    .logo{font-size:20px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+    .h-right{display:flex;align-items:center;gap:20px}
+    .h-icon{cursor:pointer}
+    .h-icon svg{width:20px;height:20px;stroke:#000;stroke-width:1.5;fill:none}
+
+    /* HERO */
+    .hero{position:relative;height:85vh;min-height:600px;overflow:hidden;background:#f5f5f5}
+    .hero-slider{position:relative;height:100%}
+    .hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s}
+    .hero-slide.active{opacity:1}
+    .hero-slide img{width:100%;height:100%;object-fit:cover}
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.55),rgba(0,0,0,.15))}
+    .hero-content{position:absolute;bottom:100px;left:64px;color:#fff;max-width:520px}
+    .hero-badge{display:inline-block;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);padding:8px 18px;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;border-radius:2px;border:1px solid rgba(255,255,255,.15)}
+    .hero h1{font-size:44px;font-weight:300;line-height:1.1;margin-bottom:12px}
+    .hero p{font-size:16px;font-weight:300;margin-bottom:8px;opacity:.85}
+    .hero-code{font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;opacity:.9}
+    .btn{display:inline-block;padding:15px 40px;font-family:Inter;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;transition:all .3s}
+    .btn-white{background:#fff;color:#000}
+    .btn-white:hover{background:#000;color:#fff}
+    .btn-dark{background:#000;color:#fff}
+    .btn-dark:hover{background:#333}
+    .hero-dots{position:absolute;bottom:32px;left:64px;display:flex;gap:8px}
+    .hero-dot{width:36px;height:3px;background:rgba(255,255,255,.35);cursor:pointer;transition:background .3s}
+    .hero-dot.active{background:#fff}
+
+    /* SALE BANNERS */
+    .sale-grid{display:grid;grid-template-columns:1fr 1fr;max-width:1440px;margin:0 auto;padding:40px 32px;gap:20px}
+    .sale-card{position:relative;aspect-ratio:16/9;overflow:hidden}
+    .sale-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+    .sale-card:hover img{transform:scale(1.03)}
+    .sale-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;background:rgba(0,0,0,.2)}
+    .sale-overlay h2{font-size:30px;font-weight:300;margin-bottom:6px}
+    .sale-overlay p{font-size:13px;margin-bottom:18px;opacity:.85}
+    .sale-overlay .btn-white{padding:12px 32px;font-size:10px}
+
+    /* SECTION HEADER */
+    .sec-hdr{text-align:center;padding:56px 32px 28px}
+    .sec-hdr h2{font-size:26px;font-weight:300;letter-spacing:.5px;margin-bottom:6px}
+    .sec-hdr p{font-size:14px;color:#888}
+
+    /* CAROUSEL */
+    .carousel-wrap{overflow:hidden}
+    .carousel{display:flex;gap:16px;width:max-content;animation:scroll 40s linear infinite}
+    .carousel:hover{animation-play-state:paused}
+    .c-item{width:270px;flex-shrink:0;cursor:pointer}
+    .c-img{aspect-ratio:1/1;background:#f9f9f9;overflow:hidden;margin-bottom:10px;display:flex;align-items:center;justify-content:center;padding:20px}
+    .c-img img{max-height:80%;object-fit:contain;transition:transform .4s}
+    .c-item:hover .c-img img{transform:scale(1.06)}
+    .c-brand{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#999;margin-bottom:3px}
+    .c-name{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .c-price{font-size:13px;color:#666;margin-top:2px}
+    @keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+    /* DARK PROMO */
+    .dark-promo{background:#000;color:#fff;text-align:center;padding:60px 32px;margin:48px 0}
+    .dark-promo h2{font-size:26px;font-weight:300;letter-spacing:.5px;margin-bottom:10px}
+    .dark-promo p{font-size:14px;opacity:.7;margin-bottom:24px}
+
+    /* PRODUCT GRID */
+    .p-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:1440px;margin:0 auto;padding:0 32px 56px}
+    .p-card{cursor:pointer}
+    .p-img{aspect-ratio:1/1;background:#f9f9f9;overflow:hidden;margin-bottom:10px;display:flex;align-items:center;justify-content:center;padding:28px}
+    .p-img img{max-height:78%;object-fit:contain;transition:transform .4s}
+    .p-card:hover .p-img img{transform:scale(1.06)}
+    .p-brand{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#999;margin-bottom:3px}
+    .p-name{font-size:14px;font-weight:500}
+    .p-price{font-size:14px;color:#666;margin-top:3px}
+    .p-price s{color:#ccc;margin-right:6px}
+
+    /* CATEGORY ROW */
+    .cat-row{display:grid;grid-template-columns:1fr 1fr;gap:2px;max-width:1440px;margin:0 auto;padding:0 32px 48px}
+    .cat-card{position:relative;aspect-ratio:4/5;overflow:hidden}
+    .cat-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+    .cat-card:hover img{transform:scale(1.05)}
+    .cat-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;background:rgba(0,0,0,.25)}
+    .cat-overlay h3{font-size:26px;font-weight:300;letter-spacing:.5px;margin-bottom:14px}
+
+    /* SUNNIES ROW */
+    .mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1440px;margin:0 auto;padding:0 32px 48px}
+    .mini-card{position:relative;aspect-ratio:3/4;overflow:hidden}
+    .mini-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+    .mini-card:hover img{transform:scale(1.04)}
+    .mini-overlay{position:absolute;bottom:0;left:0;right:0;padding:24px;background:linear-gradient(to top,rgba(0,0,0,.7),transparent);color:#fff}
+    .mini-overlay h4{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+    .mini-overlay p{font-size:13px;opacity:.8}
+
+    /* LAST CHANCE */
+    .last-chance{position:relative;height:450px;overflow:hidden;margin:0 32px 48px;max-width:1440px;margin:0 auto 48px}
+    .last-chance img{width:100%;height:100%;object-fit:cover}
+    .last-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;background:rgba(0,0,0,.3);text-align:center}
+    .last-overlay h2{font-size:30px;font-weight:300;margin-bottom:6px}
+    .last-overlay p{font-size:14px;margin-bottom:20px}
+
+    /* BACK IN STOCK */
+    .stock-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1440px;margin:0 auto;padding:0 32px 48px}
+    .stock-card{position:relative;aspect-ratio:16/9;overflow:hidden}
+    .stock-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+    .stock-card:hover img{transform:scale(1.03)}
+    .stock-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;background:rgba(0,0,0,.2)}
+    .stock-overlay h3{font-size:22px;font-weight:300;margin-bottom:14px}
+
+    /* VIDEO SECTION */
+    .video-section{padding:0 32px 56px;max-width:1440px;margin:0 auto}
+    .video-grid{display:grid;grid-template-columns:2fr 1fr;gap:24px}
+    .video-main{position:relative;aspect-ratio:16/9;overflow:hidden;cursor:pointer}
+    .video-main img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+    .video-main:hover img{transform:scale(1.03)}
+    .video-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;transition:transform .3s}
+    .video-play svg{margin-left:3px;width:20px;height:20px;fill:#000}
+    .video-main:hover .video-play{transform:translate(-50%,-50%) scale(1.1)}
+    .video-overlay{position:absolute;bottom:0;left:0;right:0;padding:32px;background:linear-gradient(to top,rgba(0,0,0,.8),transparent);color:#fff}
+    .video-overlay h4{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;opacity:.7}
+    .video-overlay h3{font-size:22px;font-weight:300;margin-bottom:4px}
+    .video-overlay p{font-size:13px;opacity:.75}
+    .video-side{display:flex;flex-direction:column;gap:24px}
+    .video-thumb{position:relative;aspect-ratio:16/9;overflow:hidden;cursor:pointer}
+    .video-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+    .video-thumb:hover img{transform:scale(1.04)}
+    .video-thumb .video-play{width:44px;height:44px}
+    .video-thumb .video-play svg{width:16px;height:16px}
+    .video-thumb .video-overlay{padding:20px}
+    .video-thumb .video-overlay h3{font-size:16px}
+
+    /* BRAND STORY */
+    .brand-story{display:grid;grid-template-columns:1fr 1fr;max-width:1440px;margin:0 auto 48px;padding:0 32px}
+    .story-img{aspect-ratio:4/3;overflow:hidden}
+    .story-img img{width:100%;height:100%;object-fit:cover}
+    .story-text{display:flex;flex-direction:column;justify-content:center;padding:48px}
+    .story-text h3{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#999;margin-bottom:12px}
+    .story-text h2{font-size:28px;font-weight:300;margin-bottom:16px;line-height:1.3}
+    .story-text p{font-size:14px;color:#666;line-height:1.7;margin-bottom:24px}
+
+    /* PROMISES */
+    .promises{display:grid;grid-template-columns:repeat(3,1fr);max-width:1440px;margin:0 auto 48px;padding:0 32px;gap:24px}
+    .promise-card{text-align:center;padding:40px 24px;border:1px solid #eee}
+    .promise-icon{font-size:28px;margin-bottom:12px}
+    .promise-card h4{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}
+    .promise-card p{font-size:13px;color:#888;line-height:1.6}
+
+    /* NEWSLETTER */
+    .newsletter{text-align:center;padding:56px 32px;background:#f8f8f8}
+    .newsletter h3{font-size:22px;font-weight:300;margin-bottom:6px}
+    .newsletter p{font-size:13px;color:#888;margin-bottom:24px}
+    .nl-form{display:flex;max-width:420px;margin:0 auto;gap:0}
+    .nl-form input{flex:1;padding:14px 16px;border:1px solid #ddd;border-right:none;font-family:Inter;font-size:13px;outline:none}
+    .nl-form button{padding:14px 28px;background:#000;color:#fff;border:none;font-family:Inter;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}
+    .nl-form button:hover{background:#222}
+
+    /* FOOTER */
+    footer{background:#fff;border-top:1px solid #eee;padding:56px 32px 24px}
+    .footer-inner{max-width:1440px;margin:0 auto}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:48px;padding-bottom:40px;border-bottom:1px solid #eee}
+    .f-brand .logo{margin-bottom:14px}
+    .f-brand p{font-size:13px;color:#888;line-height:1.7;max-width:280px}
+    .f-col h4{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:18px}
+    .f-col li{margin-bottom:10px}
+    .f-col a{font-size:13px;color:#888;transition:color .2s}
+    .f-col a:hover{color:#000}
+    .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;font-size:12px;color:#888}
+    .f-links{display:flex;gap:24px}
+    .f-links a{font-size:12px;color:#888}
+    .f-links a:hover{color:#000}
+    .f-social{display:flex;gap:16px;margin-top:16px}
+    .f-social a{width:32px;height:32px;border:1px solid #ddd;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:#888;transition:all .2s}
+    .f-social a:hover{border-color:#000;color:#000}
+
+    /* MODAL */
+    .modal-overlay{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:24px}
+    .modal-overlay.open{display:flex}
+    .modal-content{background:#fff;max-width:800px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
+    .modal-close{position:absolute;top:16px;right:16px;font-size:28px;background:none;border:none;cursor:pointer;z-index:1;line-height:1;color:#000}
+    .modal-body{padding:40px}
+    .modal-layout{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+    .modal-img{display:flex;align-items:center;justify-content:center;padding:32px;background:#f9f9f9}
+    .modal-img img{max-height:350px;object-fit:contain}
+    .modal-cat{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#999;margin-bottom:8px}
+    .modal-title{font-size:26px;font-weight:300;margin-bottom:12px}
+    .modal-price{font-size:20px;font-weight:500;margin-bottom:16px}
+    .modal-rating{font-size:15px;margin-bottom:16px;color:#e4a810}
+    .modal-rating span{font-size:13px;color:#888;margin-left:8px}
+    .modal-desc{font-size:14px;line-height:1.7;color:#666;margin-bottom:24px}
+    .modal-btn{width:100%;text-align:center;background:#000;color:#fff;border:none;padding:16px}
+    .modal-btn:hover{background:#333}
+
+    @media(max-width:1024px){
+      .p-grid{grid-template-columns:repeat(3,1fr)}
+      .h-nav{display:none}
+      .video-grid{grid-template-columns:1fr}
+      .video-side{flex-direction:row}
+      .video-thumb{flex:1}
+    }
+    @media(max-width:768px){
+      .hero h1{font-size:30px}
+      .hero-content{left:32px;bottom:80px}
+      .sale-grid{grid-template-columns:1fr;padding:24px 16px}
+      .p-grid{grid-template-columns:repeat(2,1fr);padding:0 16px 40px;gap:16px}
+      .cat-row{grid-template-columns:1fr;padding:0 16px 32px}
+      .mini-grid{grid-template-columns:1fr;padding:0 16px 32px}
+      .last-chance{height:300px;margin:0 16px 32px}
+      .stock-grid{grid-template-columns:1fr;padding:0 16px 32px}
+      .footer-grid{grid-template-columns:1fr 1fr}
+      .f-brand{grid-column:1/-1}
+      .modal-layout{grid-template-columns:1fr}
+      .c-item{width:200px}
+      .brand-story{grid-template-columns:1fr}
+      .story-text{padding:32px 24px}
+      .promises{grid-template-columns:1fr}
+      .promise-card{padding:24px}
+      .video-side{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="promo-bar">12 YEAR ANNIVERSARY SALE: UP TO 60% OFF SITEWIDE</div>
+  <div class="promo-bar-2"><span>MEMORIAL DAY SALE</span> — 25% OFF FULL-PRICE STYLES W/ CODE <span>MEMDAY25</span></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="h-left">
+        <div class="hamburger"><span></span><span></span><span></span></div>
+        <nav class="h-nav">
+          <a href="#">New</a>
+          <a href="#">Watches</a>
+          <a href="#">Bands</a>
+          <a href="#">Eyewear</a>
+          <a href="#">Accessories</a>
+          <a href="#">Sale</a>
+        </nav>
+      </div>
+      <a href="#" class="logo">LoveSoftLife</a>
+      <div class="h-right">
+        <div class="h-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div>
+        <div class="h-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <div class="h-icon"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-slider">
+      <div class="hero-slide active">
+        <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=1920&q=80" alt="Watch">
+        <div class="hero-overlay"></div>
+      </div>
+      <div class="hero-slide">
+        <img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=1920&q=80" alt="Watch 2">
+        <div class="hero-overlay"></div>
+      </div>
+      <div class="hero-slide">
+        <img src="https://images.unsplash.com/photo-1585123334904-845d60e97b29?w=1920&q=80" alt="Watch 3">
+        <div class="hero-overlay"></div>
+      </div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">New Arrival</div>
+      <h1>Legacy Slim Auto</h1>
+      <p>25% Off &bull; Code: MEMDAY25</p>
+      <div class="hero-code">Shop the Collection</div>
+      <a href="#" class="btn btn-white">Shop Now</a>
+    </div>
+    <div class="hero-dots">
+      <div class="hero-dot active"></div>
+      <div class="hero-dot"></div>
+      <div class="hero-dot"></div>
+    </div>
+  </section>
+
+  <!-- SALE BANNERS -->
+  <div class="sale-grid">
+    <div class="sale-card">
+      <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=1000&q=80" alt="Mens">
+      <div class="sale-overlay">
+        <h2>Men's Watches</h2>
+        <p>25% Off &bull; Code: MEMDAY25</p>
+        <a href="#" class="btn btn-white">Shop Now</a>
+      </div>
+    </div>
+    <div class="sale-card">
+      <img src="https://images.unsplash.com/photo-1614164185128-e4ec99c230d7?w=1000&q=80" alt="Womens">
+      <div class="sale-overlay">
+        <h2>Women's Watches</h2>
+        <p>Buy one, get one 50% off</p>
+        <a href="#" class="btn btn-white">Shop Now</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAROUSEL -->
+  <section>
+    <div class="sec-hdr">
+      <h2>Best Sellers</h2>
+      <p>Shop what everyone's loving right now</p>
+    </div>
+    <div class="carousel-wrap">
+      <div class="carousel" id="carousel"></div>
+    </div>
+  </section>
+
+  <!-- DARK PROMO -->
+  <div class="dark-promo">
+    <h2>Now Automatic: Odyssey II</h2>
+    <p>25% Off &bull; Code: MEMDAY25</p>
+    <a href="#" class="btn btn-white">Shop Now</a>
+  </div>
+
+  <!-- PRODUCT GRID -->
+  <section>
+    <div class="sec-hdr">
+      <h2>Most Wanted</h2>
+      <p>Our best-selling timepieces</p>
+    </div>
+    <div class="p-grid" id="p-grid">
+      <div style="height:280px;display:flex;align-items:center;justify-content:center;grid-column:1/-1;color:#ccc;font-size:13px">Loading...</div>
+    </div>
+  </section>
+
+  <!-- SUNNIES BY MVMT -->
+  <section>
+    <div class="sec-hdr">
+      <h2>Sunnies by LoveSoftLife</h2>
+      <p>25% Off &bull; Code: MEMDAY25</p>
+    </div>
+    <div class="mini-grid">
+      <div class="mini-card">
+        <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600&q=80" alt="Sunglasses">
+        <div class="mini-overlay">
+          <h4>The Sunset</h4>
+          <p>Aviator Gold</p>
+        </div>
+      </div>
+      <div class="mini-card">
+        <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&q=80" alt="Sunglasses">
+        <div class="mini-overlay">
+          <h4>The Boulevard</h4>
+          <p>Black Tortoise</p>
+        </div>
+      </div>
+      <div class="mini-card">
+        <img src="https://images.unsplash.com/photo-1508296695146-257a814070b4?w=600&q=80" alt="Sunglasses">
+        <div class="mini-overlay">
+          <h4>The Coast</h4>
+          <p>Rose Gold</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAST CHANCE -->
+  <div class="last-chance">
+    <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=1920&q=80" alt="Blue Light">
+    <div class="last-overlay">
+      <h2>Last Chance</h2>
+      <p>Blue Light Glasses — While Supplies Last</p>
+      <a href="#" class="btn btn-white">Shop Now</a>
+    </div>
+  </div>
+
+  <!-- BACK IN STOCK -->
+  <section>
+    <div class="sec-hdr">
+      <h2>Back In Stock</h2>
+      <p>Customer favorites, now available</p>
+    </div>
+    <div class="stock-grid">
+      <div class="stock-card">
+        <img src="https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?w=800&q=80" alt="Mens">
+        <div class="stock-overlay">
+          <h3>Shop Men's</h3>
+          <a href="#" class="btn btn-white" style="padding:12px 28px;font-size:10px">Shop Now</a>
+        </div>
+      </div>
+      <div class="stock-card">
+        <img src="https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?w=800&q=80" alt="Womens">
+        <div class="stock-overlay">
+          <h3>Shop Women's</h3>
+          <a href="#" class="btn btn-white" style="padding:12px 28px;font-size:10px">Shop Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED STORIES / VIDEO SECTION -->
+  <section>
+    <div class="sec-hdr">
+      <h2>Featured Stories</h2>
+      <p>Get up to date in the world of LoveSoftLife</p>
+    </div>
+    <div class="video-section">
+      <div class="video-grid">
+        <div class="video-main" onclick="playVideo(this)" data-video="true">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1000&q=80" alt="Dreamed in California">
+          <div class="video-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="video-overlay">
+            <h4>Featured Story</h4>
+            <h3>Dreamed in California</h3>
+            <p>Bringing the unexpected to classic timekeeping since 2013.</p>
+          </div>
+        </div>
+        <div class="video-side">
+          <div class="video-thumb" onclick="playVideo(this)" data-video="true">
+            <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=600&q=80" alt="Craftsmanship">
+            <div class="video-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+            <div class="video-overlay">
+              <h4>Behind the Design</h4>
+              <h3>The Making of Legacy</h3>
+            </div>
+          </div>
+          <div class="video-thumb" onclick="playVideo(this)" data-video="true">
+            <img src="https://images.unsplash.com/photo-1619119062232-cb39c6c81d2c?w=600&q=80" alt="Collection">
+            <div class="video-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+            <div class="video-overlay">
+              <h4>New Collection</h4>
+              <h3>Odyssey II Preview</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRAND STORY -->
+  <div class="brand-story">
+    <div class="story-img">
+      <img src="https://images.unsplash.com/photo-1558611842-269c98457190?w=800&q=80" alt="California">
+    </div>
+    <div class="story-text">
+      <h3>Our Story</h3>
+      <h2>Dreamed in California</h2>
+      <p>Bringing the unexpected to classic timekeeping since 2013. Every LoveSoftLife timepiece is designed in Los Angeles, blending modern minimalism with timeless craftsmanship.</p>
+      <a href="#" class="btn btn-dark">Read the Story</a>
+    </div>
+  </div>
+
+  <!-- OUR PROMISES -->
+  <div class="promises">
+    <div class="promise-card">
+      <div class="promise-icon">🚚</div>
+      <h4>Free Shipping</h4>
+      <p>Free domestic shipping on orders over $75. Easy returns within 30 days.</p>
+    </div>
+    <div class="promise-card">
+      <div class="promise-icon">🛡️</div>
+      <h4>Two Year Warranty</h4>
+      <p>Every watch comes with a 2-year warranty covering manufacturing defects.</p>
+    </div>
+    <div class="promise-card">
+      <div class="promise-icon">↩️</div>
+      <h4>Easy Returns</h4>
+      <p>Not satisfied? Return within 30 days for a full refund. No questions asked.</p>
+    </div>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <div class="newsletter">
+    <h3>Get the Good Stuff</h3>
+    <p>Sign up for 10% off your first purchase and exclusive access to new drops</p>
+    <form class="nl-form" onsubmit="return false">
+      <input type="email" placeholder="Enter your email" required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="f-brand">
+          <div class="logo">LoveSoftLife</div>
+          <p>Modern, minimalist timepieces and accessories designed in California. Made for those who value style and substance.</p>
+          <div class="f-social">
+            <a href="#">f</a>
+            <a href="#">X</a>
+            <a href="#">IG</a>
+            <a href="#">YT</a>
+          </div>
+        </div>
+        <div class="f-col">
+          <h4>Customer Care</h4>
+          <ul>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Shipping</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Warranty</a></li>
+          </ul>
+        </div>
+        <div class="f-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">Our Story</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Sustainability</a></li>
+          </ul>
+        </div>
+        <div class="f-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">TikTok</a></li>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">YouTube</a></li>
+          </ul>
+        </div>
+        <div class="f-col">
+          <h4>More</h4>
+          <ul>
+            <li><a href="#">Gift Cards</a></li>
+            <li><a href="#">Rewards</a></li>
+            <li><a href="#">Affiliates</a></li>
+            <li><a href="#">Student Discount</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 LoveSoftLife. All rights reserved.</p>
+        <div class="f-links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close">&times;</button>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- VIDEO MODAL -->
+  <div class="modal-overlay" id="video-modal">
+    <div class="modal-content" style="max-width:900px;background:#000;padding:0">
+      <button class="modal-close" style="color:#fff" id="video-close">&times;</button>
+      <div style="aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;padding:40px;text-align:center">
+        <div>
+          <div style="font-size:48px;margin-bottom:16px">▶️</div>
+          <h3 style="font-weight:300;margin-bottom:8px">Mock Video Player</h3>
+          <p style="color:#888;font-size:13px">In production, this would play the actual video.<br>Click outside or press X to close.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API = 'https://fakestoreapi.com';
+
+    // Hero slider
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.hero-dot');
+    let cur = 0;
+    function go(){slides.forEach((s,i)=>s.classList.toggle('active',i===cur));dots.forEach((d,i)=>d.classList.toggle('active',i===cur));}
+    dots.forEach((d,i)=>{d.addEventListener('click',()=>{cur=i;go();})});
+    setInterval(()=>{cur=(cur+1)%slides.length;go()},5000);
+
+    // Product modal
+    const modal = document.getElementById('modal');
+    const mbody = document.getElementById('modal-body');
+    document.getElementById('modal-close').addEventListener('click',()=>modal.classList.remove('open'));
+    modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+
+    // Video modal
+    const vmodal = document.getElementById('video-modal');
+    document.getElementById('video-close').addEventListener('click',()=>vmodal.classList.remove('open'));
+    vmodal.addEventListener('click',e=>{if(e.target===vmodal)vmodal.classList.remove('open')});
+    window.playVideo = function(el){vmodal.classList.add('open')};
+
+    async function showProduct(id){
+      const r=await fetch(`${API}/products/${id}`);const p=await r.json();
+      mbody.innerHTML=`
+        <div class="modal-layout">
+          <div class="modal-img"><img src="${p.image}" alt="${p.title}"></div>
+          <div>
+            <div class="modal-cat">${p.category.toUpperCase()}</div>
+            <h2 class="modal-title">${p.title}</h2>
+            <div class="modal-price">$${p.price.toFixed(2)}</div>
+            <div class="modal-rating">${'★'.repeat(Math.round(p.rating.rate))}${'☆'.repeat(5-Math.round(p.rating.rate))}<span>${p.rating.rate} (${p.rating.count})</span></div>
+            <p class="modal-desc">${p.description}</p>
+            <button class="btn modal-btn">Add to Cart</button>
+          </div>
+        </div>`;
+      modal.classList.add('open');
+    }
+
+    function makeCard(p,type){
+      const d=document.createElement('div');
+      d.className=type==='carousel'?'c-item':'p-card';
+      d.dataset.id=p.id;
+      d.innerHTML=`
+        <div class="${type==='carousel'?'c-img':'p-img'}"><img src="${p.image}" alt="${p.title}" loading="lazy"></div>
+        <div class="${type==='carousel'?'c-brand':'p-brand'}">${p.category.toUpperCase()}</div>
+        <div class="${type==='carousel'?'c-name':'p-name'}">${p.title}</div>
+        <div class="${type==='carousel'?'c-price':'p-price'}">$${p.price.toFixed(2)}</div>`;
+      d.addEventListener('click',()=>showProduct(p.id));
+      return d;
+    }
+
+    async function init(){
+      const grid=document.getElementById('p-grid');
+      const car=document.getElementById('carousel');
+      const r=await fetch(`${API}/products?limit=12`);const products=await r.json();
+      grid.innerHTML='';
+      products.forEach(p=>grid.appendChild(makeCard(p,'grid')));
+      [...products,...products].forEach(p=>car.appendChild(makeCard(p,'carousel')));
+    }
+    init();
+  </script>
+
+</body>
+</html>
